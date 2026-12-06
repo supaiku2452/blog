@@ -1,0 +1,17 @@
+---
+import { formatDate, tagPath } from "../site";
+
+interface Props {
+  date: Date;
+  tags: string[];
+}
+const { date, tags } = Astro.props;
+---
+<div class="meta">
+  <time datetime={date.toISOString()}>{formatDate(date)}</time>
+  {tags.length > 0 && (
+    <ul class="tags">
+      {tags.map((tag) => <li><a href={tagPath(tag)}>{tag}</a></li>)}
+    </ul>
+  )}
+</div>

@@ -1,0 +1,35 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Bio from "../../components/Bio.astro";
+import PostMeta from "../../components/PostMeta.astro";
+import { getPosts, postPath } from "../../site";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  // posts は新しい順。previous = 1 つ古い記事、next = 1 つ新しい記事（Gatsby 時代と同じ向き）
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, previous: posts[i + 1], next: posts[i - 1] },
+  }));
+}
+
+const { post, previous, next } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.description}>
+  <article>
+    <header>
+      <h1>{post.data.title}</h1>
+      <PostMeta date={post.data.date} tags={post.data.tags} />
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+  <nav class="pager">
+    <span>{previous && <a href={postPath(previous.id)} rel="prev">← {previous.data.title}</a>}</span>
+    <span>{next && <a href={postPath(next.id)} rel="next">{next.data.title} →</a>}</span>
+  </nav>
+  <Bio />
+</Base>

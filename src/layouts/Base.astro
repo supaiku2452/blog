@@ -1,0 +1,127 @@
+---
+import { SITE } from "../site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = SITE.description } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@supaiku2452" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="site-title" href="/">{SITE.title}</a>
+        <nav class="site-nav">
+          <a href="/rss.xml">RSS</a>
+          <a href={SITE.github}>GitHub</a>
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <p>© {new Date().getFullYear()} {SITE.author}. Built with Astro, served by Cloudflare.</p>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfbfc;
+    --fg: #1d2129;
+    --muted: #5d6470;
+    --line: #e2e5ea;
+    --accent: #1f6feb;
+    --code-bg: #f3f5f8;
+    --font: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111418;
+      --fg: #e4e7ec;
+      --muted: #9aa3af;
+      --line: #2a3038;
+      --accent: #6aa7ff;
+      --code-bg: #1a1f26;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    line-height: 1.85;
+    font-size: 16.5px;
+  }
+  .wrap {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 2rem max(1.25rem, env(safe-area-inset-left, 0px)) 3rem;
+  }
+  a { color: var(--accent); }
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-title { font-weight: 700; font-size: 1.25rem; color: var(--fg); text-decoration: none; }
+  .site-nav { display: flex; gap: 1rem; font-size: 0.9rem; }
+  .site-nav a { color: var(--muted); }
+  .site-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+  h1, h2, h3 { line-height: 1.4; text-wrap: balance; }
+  h1 { font-size: 1.8rem; margin: 0 0 0.5rem; }
+  .prose h2 { font-size: 1.4rem; margin: 2.5rem 0 1rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--line); }
+  .prose h3 { font-size: 1.15rem; margin: 2rem 0 0.75rem; }
+  .prose img { max-width: 100%; height: auto; }
+  .prose li { margin-bottom: 0.4rem; }
+  .prose blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+  .prose table { border-collapse: collapse; display: block; overflow-x: auto; }
+  .prose th, .prose td { border: 1px solid var(--line); padding: 0.4rem 0.7rem; }
+  .prose details { margin: 1rem 0; padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 6px; }
+  code { font-family: var(--mono); font-size: 0.9em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+  pre { overflow-x: auto; padding: 1rem; border-radius: 6px; font-size: 0.88rem; line-height: 1.6; }
+  pre code { background: none; padding: 0; }
+  .astro-code, .astro-code span { background-color: var(--shiki-light-bg) !important; color: var(--shiki-light) !important; }
+  @media (prefers-color-scheme: dark) {
+    .astro-code, .astro-code span { background-color: var(--shiki-dark-bg) !important; color: var(--shiki-dark) !important; }
+  }
+  .meta { color: var(--muted); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: center; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
+  .tags a { font-size: 0.8rem; text-decoration: none; padding: 0.1rem 0.55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .tags a:hover { color: var(--accent); border-color: var(--accent); }
+  .post-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.75rem; }
+  .post-list h2 { font-size: 1.2rem; margin: 0 0 0.25rem; }
+  .post-list h2 a { color: var(--fg); text-decoration: none; }
+  .post-list h2 a:hover { color: var(--accent); }
+  .bio { display: flex; gap: 1rem; align-items: center; margin: 3rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+  .bio img { width: 48px; height: 48px; border-radius: 50%; }
+  .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; font-size: 0.9rem; }
+</style>

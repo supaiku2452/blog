@@ -1,0 +1,12 @@
+---
+import { Image } from "astro:assets";
+import logo from "../../content/assets/logo.png";
+import { SITE } from "../site";
+---
+<aside class="bio">
+  <Image src={logo} alt={SITE.author} width={96} height={96} />
+  <p>
+    <strong>{SITE.author}</strong> — {SITE.summary}<br />
+    <a href={SITE.github}>GitHub</a> · <a href={SITE.twitter}>Twitter</a>
+  </p>
+</aside>
