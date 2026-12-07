@@ -21,8 +21,3 @@
 - [ ] blog-post デザイン変更
   - [ ] Table of Content(TOC)
   - [x] BIO(気が向いたら)
-- [ ] プラグイン整理(あとで入れるやつ)
-  - [ ] gatsby-remark-copy-linked-files
-  - [ ] gatsby-plugin-google-analytics
-  - [x] gatsby-plugin-netlify
-  - [ ] gatsby-plugin-robots-txt
