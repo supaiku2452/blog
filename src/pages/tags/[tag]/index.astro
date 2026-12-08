@@ -1,0 +1,28 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PostMeta from "../../../components/PostMeta.astro";
+import { getPosts, postPath } from "../../../site";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+<Base title={`タグ: ${tag}`}>
+  <h1>タグ: {tag}</h1>
+  <p class="meta">{posts.length} 件の記事</p>
+  <ul class="post-list" style="margin-top: 2rem">
+    {posts.map((post) => (
+      <li>
+        <h2><a href={postPath(post.id)}>{post.data.title}</a></h2>
+        <PostMeta date={post.data.date} tags={post.data.tags} />
+      </li>
+    ))}
+  </ul>
+</Base>

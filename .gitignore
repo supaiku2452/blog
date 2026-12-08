@@ -56,7 +56,6 @@ typings/
 
 # gatsby files
 .cache/
-public
 
 # Mac files
 .DS_Store
@@ -70,3 +69,7 @@ yarn-error.log
 
 # plantuml
 out
+# Astro / Cloudflare
+dist/
+.astro/
+.wrangler/

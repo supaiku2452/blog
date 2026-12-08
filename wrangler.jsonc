@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "janx2-blog",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "www.janx2.info", "custom_domain": true }],
+  "workers_dev": false,
+  // Worker のコードは持たず、Astro が出力した静的ファイルだけを配信する
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

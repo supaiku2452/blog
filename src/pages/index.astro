@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import Bio from "../components/Bio.astro";
+import PostMeta from "../components/PostMeta.astro";
+import { getPosts, postPath } from "../site";
+
+const posts = await getPosts();
+---
+<Base>
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <h2><a href={postPath(post.id)}>{post.data.title}</a></h2>
+        <PostMeta date={post.data.date} tags={post.data.tags} />
+        {post.data.description && <p>{post.data.description}</p>}
+      </li>
+    ))}
+  </ul>
+  <Bio />
+</Base>
